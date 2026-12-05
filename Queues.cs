@@ -38,6 +38,10 @@ namespace FinalProjectDataStructure
             }
         }
 
+        public int qSize()
+        {
+            return q.Count();
+        }
 
         //sorting doesn't make sense with a queue. To take it out of order and arrange it in a certain way is data structure blasphemy. The point of a queue is the order it is in. FIFO
 

@@ -7,6 +7,7 @@ namespace FinalProjectDataStructure
     public class Stacks <T>
     {
         Stack<T> stacker;
+        Stack<T> throwAwayStack;
         public void stackInsert(T value)
         {
             stacker.Push(value);
@@ -17,10 +18,29 @@ namespace FinalProjectDataStructure
             stacker.Pop();
         }
 
-        /*public T stackSearch(T value)
+        public bool stackSearch(T value)
         {
+            return stacker.Contains(value);
+        }
 
-        }*/
+        public T stackAccess()
+        {
+            return stacker.Peek();
+        }
+
+        public void stackCopy()
+        {
+            
+        }
+        public void stackTraversal()
+        {
+            
+        }
+
+        public int stackSize()
+        {
+            return stacker.Count();
+        }
 
     }
 }

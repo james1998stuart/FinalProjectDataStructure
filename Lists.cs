@@ -42,5 +42,10 @@ namespace FinalProjectDataStructure
             items.Sort();
         }
 
+        public int listSize()
+        {
+            return items.Count();
+        }
+
     }
 }

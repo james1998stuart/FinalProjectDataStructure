@@ -41,5 +41,10 @@ namespace FinalProjectDataStructure
         {
             Array.Sort(array);
         }
+
+        public int arraySize()
+        {
+            return array.Length;
+        }
     }
 }
