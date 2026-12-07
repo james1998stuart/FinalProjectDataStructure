@@ -2,6 +2,7 @@
 {
    
     using FinalProjectDataStructure;
+    using System.Globalization;
     using System.Security.Cryptography.X509Certificates;
     using System.Text;
 
@@ -14,16 +15,16 @@
             Benchmark bnch = new Benchmark();
             Stacks<int> myStack = new Stacks<int>();
             PriorityQueues<string, int> myPrioQ = new PriorityQueues<string, int>();
-
+            HashSets<int> myHash = new HashSets<int>();
             int z = 100;
-            Dictionarys<int, string> dic = new Dictionarys<int, string>();
+            Dictionarys<int, string> myDic = new Dictionarys<int, string>();
 
             Console.WriteLine("What value of N? 10,100,1000,5000,10000?");
             int N = int.Parse(Console.ReadLine());
             prioQPopulate(myPrioQ, N);
             myPrioQ.prioQTraversal();
-            dicPopulate(N);
-
+            dicPopulate(myDic,N);
+            hashPopulate(myHash,N);
 
 
 
@@ -101,9 +102,18 @@
                 name.Clear();
             }
         }
-        public static void dicPopulate(int z)
+
+        public static void hashPopulate(HashSets<int> myHash, int n)
         {
-            Dictionarys<int, string> dic = new Dictionarys<int, string>();
+            Random rnd = new Random();
+            while(myHash.hashCount() < n)
+            {
+                myHash.hashInsert(rnd.Next(0,1001));
+            }
+        }
+        public static void dicPopulate(Dictionarys<int, string> dic, int z)
+        {
+            
             Random rnd = new Random();
             string[] optionArray = { "ei", "ey", "a", "eigh", "ie", "ay", "ae", "ai"};
             for (int i = 1; i <= z; i++)
