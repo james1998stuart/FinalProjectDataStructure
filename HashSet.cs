@@ -4,7 +4,7 @@ using System.Text;
 
 namespace FinalProjectDataStructure
 {
-    internal class HashSet
+    public class HashSet
     {
     }
 }

@@ -8,9 +8,9 @@ namespace FinalProjectDataStructure
     public class Lists<T>(int size)
     {
         List<T> items = new List<T>(size);
-        public void listInsert(T value, int x)
+        public void listInsert(T value)
         {
-            items.Insert(x, value);
+            items.Add(value);
         }
 
         public void listRemove(T value)

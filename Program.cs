@@ -2,6 +2,7 @@
 {
    
     using FinalProjectDataStructure;
+    using System.Security.Cryptography.X509Certificates;
     using System.Text;
 
     internal class Program
@@ -12,19 +13,16 @@
             Array<int> myArr = new Array<int>(29);
             Benchmark bnch = new Benchmark();
             Stacks<int> myStack = new Stacks<int>();
-
+            PriorityQueues<string, int> myPrioQ = new PriorityQueues<string, int>();
 
             int z = 100;
             Dictionarys<int, string> dic = new Dictionarys<int, string>();
-            
-            string[] optionArray = { "ei", "ey", "a", "eigh", "ie", "ay", "ee" };
-            for (int i = 1; i <= z; i++)
-            {
-                StringBuilder name = new StringBuilder();
-                name.Append($"K{optionArray[rnd.Next(optionArray.Length)]}l{optionArray[rnd.Next(optionArray.Length)]}");
-                Console.WriteLine(name.ToString());
-                dic.dicInsert(i, name.ToString());
-            }
+
+            Console.WriteLine("What value of N? 10,100,1000,5000,10000?");
+            int N = int.Parse(Console.ReadLine());
+            prioQPopulate(myPrioQ, N);
+            myPrioQ.prioQTraversal();
+            dicPopulate(N);
 
 
 
@@ -43,7 +41,7 @@
 
                  myStack.stackTraversal();*/
 
-
+               
 
 
 
@@ -79,11 +77,35 @@
 
             }
         }*/
+        public static string[] names = ["Liam", "Olivia", "Noah", "Emma", "Oliver",
+    "Charlotte", "James", "Amelia", "Elijah", "Sophia",
+    "William", "Isabella", "Henry", "Ava", "Lucas",
+    "Mia", "Benjamin", "Evelyn", "Theodore", "Harper",
+    "Mateo", "Luna", "Levi", "Camila", "Sebastian",
+    "Gianna", "Daniel", "Elizabeth", "Jack", "Eleanor",
+    "Michael", "Ella", "Alexander", "Abigail", "Owen",
+    "Sofia", "Asher", "Avery", "Samuel", "Scarlett",
+    "Ethan", "Emily", "Leo", "Aria", "Jackson",
+    "Penelope", "Mason", "Chloe", "Ezra", "Layla"];
+        public static void prioQPopulate(PriorityQueues<string, int> prioQ, int n)
+        {
+            Random rnd = new Random();
+            while (prioQ.prioQCount() < n)
+            {
+
+                StringBuilder name = new StringBuilder();
+                name.Append(names[rnd.Next(0, names.Length)]);
+                name.Append(" "+names[rnd.Next(0, names.Length)]);
+                int x = rnd.Next(1, 4);
+                prioQ.prioQInsert(name.ToString(), x);
+                name.Clear();
+            }
+        }
         public static void dicPopulate(int z)
         {
             Dictionarys<int, string> dic = new Dictionarys<int, string>();
             Random rnd = new Random();
-            string[] optionArray = { "ei", "ey", "a", "eigh", "ie", "ay" };
+            string[] optionArray = { "ei", "ey", "a", "eigh", "ie", "ay", "ae", "ai"};
             for (int i = 1; i <= z; i++)
             {
                 StringBuilder name = new StringBuilder();
