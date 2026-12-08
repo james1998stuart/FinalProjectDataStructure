@@ -21,7 +21,7 @@ namespace FinalProjectDataStructure
 
         public int listSearch(T value)
         {
-           return items.BinarySearch(value);
+           return items.IndexOf(value);
         }
 
         public T listAccess(int x)

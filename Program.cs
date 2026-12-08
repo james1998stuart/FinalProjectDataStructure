@@ -28,6 +28,7 @@
             Console.WriteLine("What value of N? 10,100,1000,5000,10000?");
             int N = int.Parse(Console.ReadLine());
             Arrays<int> myArr = new Arrays<int>(N);
+
             prioQPopulate(myPrioQ, N);
             dicPopulate(myDic,N);
             hashPopulate(myHash,N);
@@ -37,12 +38,13 @@
             qPopulate(myQ, N);
             stackPopulate(myStack, N);
             stringPopulate(myStr, N);
+
             Console.WriteLine("Done populating!!");
             Console.WriteLine("\nArray\n");
-            Console.WriteLine("Insertion ticks: " + bnch.timeMe(myArr.arrayInsert, rnd.Next(N-1), rnd.Next(N - 1))); 
-            Console.WriteLine("Access ticks: "+bnch.timeMe(myArr.arrayAccess, rnd.Next(N-1)).time);
-            Console.WriteLine("Deletion ticks: "+ bnch.timeMe(myArr.arrayDelete, rnd.Next(N - 1)));
-            var arraySearchResult = bnch.timeMe(myArr.arraySearch, rnd.Next(N - 1));
+            Console.WriteLine("Insertion ticks: " + bnch.timeMe(myArr.arrayInsert, rnd.Next(N), rnd.Next(N))); 
+            Console.WriteLine("Access ticks: "+bnch.timeMe(myArr.arrayAccess, rnd.Next(N)).time);
+            Console.WriteLine("Deletion ticks: "+ bnch.timeMe(myArr.arrayDelete, rnd.Next(N)));
+            var arraySearchResult = bnch.timeMe(myArr.arraySearch, rnd.Next(N));
             Console.WriteLine("Search ticks: " + arraySearchResult.time + " Result: " + arraySearchResult.value);
             var arrayTraversalResult = bnch.timeMe(myArr.arrayTraversal);
             Console.WriteLine("Traversal ticks: "+ arrayTraversalResult.time+" Operations: "+arrayTraversalResult.value);
@@ -50,9 +52,9 @@
 
             Console.WriteLine("\nList\n");
             Console.WriteLine("Insertion ticks: " + bnch.timeMe(myList.listInsert, names[rnd.Next(names.Length)]));
-            Console.WriteLine("Access ticks: " + bnch.timeMe(myList.listAccess, rnd.Next(N - 1)));
+            Console.WriteLine("Access ticks: " + bnch.timeMe(myList.listAccess, rnd.Next(N)).time);
             Console.WriteLine("Deletion ticks: " + bnch.timeMe(myList.listRemove, names[rnd.Next(names.Length)]));
-            var listSearchResult = bnch.timeMe(myList.listSearch, names[rnd.Next(names.Length)]);
+            var listSearchResult = bnch.timeMe(myList.listSearch, "James Luna");
             Console.WriteLine("Search ticks: " + listSearchResult.time + " Result: " + listSearchResult.value);
             var listTraversalResult = bnch.timeMe(myList.listTraversal);
             Console.WriteLine("Traversal ticks: " + listTraversalResult.time + " Operations: " + listTraversalResult.value);
@@ -62,7 +64,7 @@
             Console.WriteLine("Insertion ticks: " + bnch.timeMe(myStack.stackInsert, names[rnd.Next(names.Length)]));
             Console.WriteLine("Access ticks: " + bnch.timeMe(myStack.stackAccess).time);
             Console.WriteLine("Deletion ticks: " + bnch.timeMe(myStack.stackRemove));   
-            var stackSearchResult = bnch.timeMe(myStack.stackSearch, names[rnd.Next(names.Length)]);
+            var stackSearchResult = bnch.timeMe(myStack.stackSearch, "James Luna");
             Console.WriteLine("Search ticks: " + stackSearchResult.time + " Result: " + stackSearchResult.value);
             myStack.stackCopy();
             var stackTraversalResult = bnch.timeMe(myStack.stackTraversal);
@@ -72,15 +74,15 @@
             Console.WriteLine("Insertion ticks: " + bnch.timeMe(myQ.qInsert, names[rnd.Next(names.Length)]));
             Console.WriteLine("Access ticks: " + bnch.timeMe(myQ.qAccess).time);
             Console.WriteLine("Deletion ticks: " + bnch.timeMe(myQ.qDelete));
-            var queueSearchResult = bnch.timeMe(myQ.qSearch, names[rnd.Next(names.Length)]);
+            var queueSearchResult = bnch.timeMe(myQ.qSearch, "James Luna");
             Console.WriteLine("Search ticks: " + queueSearchResult.time + " Result: " + queueSearchResult.value);
             var queueTraversalResult = bnch.timeMe(myQ.qTraversal);
             Console.WriteLine("Traversal ticks: " + queueTraversalResult.time + " Operations: " + queueTraversalResult.value);
 
             Console.WriteLine("\nString\n");
             Console.WriteLine("Insertion ticks: " + bnch.timeMe(myStr.strInsert, alphabet[rnd.Next(alphabet.Length)]));
-            Console.WriteLine("Access ticks: " + bnch.timeMe(myStr.strAccess, rnd.Next(N - 1)).time);
-            Console.WriteLine("Deletion ticks: " + bnch.timeMe(myStr.strRemove, rnd.Next(N - 1)));
+            Console.WriteLine("Access ticks: " + bnch.timeMe(myStr.strAccess, rnd.Next(N)).time);
+            Console.WriteLine("Deletion ticks: " + bnch.timeMe(myStr.strRemove, rnd.Next(N)));
             var stringSearchResult = bnch.timeMe(myStr.strSearch, alphabet[rnd.Next(alphabet.Length)]);
             Console.WriteLine("Search ticks: " + stringSearchResult.time + " Result: " + stringSearchResult.value);
             var stringTraversalResult = bnch.timeMe(myStr.strTraversal);
@@ -90,25 +92,25 @@
             Console.WriteLine("\nLinked List\n");
             Console.WriteLine("Insertion ticks: " + bnch.timeMe(myLinkedList.linkedListInsert, rnd.Next()));
             Console.WriteLine("Access ticks: " + bnch.timeMe(myLinkedList.linkedListAccess).time);
-            Console.WriteLine("Deletion ticks: " + bnch.timeMe(myLinkedList.linkedListRemove, rnd.Next(N - 1)));
-            var linkedListSearchResult = bnch.timeMe(myLinkedList.linkedListSearch, rnd.Next(N-1));
+            Console.WriteLine("Deletion ticks: " + bnch.timeMe(myLinkedList.linkedListRemove, rnd.Next(N)));
+            var linkedListSearchResult = bnch.timeMe(myLinkedList.linkedListSearch, rnd.Next(N));
             Console.WriteLine("Search ticks: " + linkedListSearchResult.time + " Result: " + linkedListSearchResult.value);
             var linkedListTraversalResult = bnch.timeMe(myLinkedList.linkedListTraversal);
             Console.WriteLine("Traversal ticks: " + linkedListTraversalResult.time + " Operations: " + linkedListTraversalResult.value);
             Console.WriteLine("Sort Ticks: " + bnch.timeMe(myLinkedList.linkedListSort));
 
             Console.WriteLine("\nDictionary\n");
-            Console.WriteLine("Insertion ticks: " + bnch.timeMe(myDic.dicInsert, rnd.Next(N), names[rnd.Next(names.Length)]));
-            Console.WriteLine("Access ticks: " + bnch.timeMe(myDic.dicAccess, rnd.Next(N - 1)).time);
-            Console.WriteLine("Deletion ticks: " + bnch.timeMe(myDic.dicRemove, rnd.Next(N - 1)));
-            var dicSearchResult = bnch.timeMe(myDic.dicSearch, rnd.Next(N - 1));
+            Console.WriteLine("Insertion ticks: " + bnch.timeMe(myDic.dicInsert, N+1, names[rnd.Next(names.Length)]));
+            Console.WriteLine("Access ticks: " + bnch.timeMe(myDic.dicAccess, rnd.Next(N)).time);
+            Console.WriteLine("Deletion ticks: " + bnch.timeMe(myDic.dicRemove, rnd.Next(N)));
+            var dicSearchResult = bnch.timeMe(myDic.dicSearch, rnd.Next(N));
             Console.WriteLine("Search ticks: " + dicSearchResult.time + " Result: " + dicSearchResult.value);
             var dicTraversalResult = bnch.timeMe(myDic.dicTraveral);
             Console.WriteLine("Traversal ticks: " + dicTraversalResult.time + " Operations: " + dicTraversalResult.value);
             Console.WriteLine("Sort ticks: " + bnch.timeMe(myDic.dicSort));
 
             Console.WriteLine("\nPriority Queue\n");
-            Console.WriteLine("Insertion ticks: " + bnch.timeMe(myPrioQ.prioQInsert, names[rnd.Next(names.Length)], rnd.Next(1, 4)));
+            Console.WriteLine("Insertion ticks: " + bnch.timeMe(myPrioQ.prioQInsert, "James Luna", rnd.Next(1, 4)));
             Console.WriteLine("Access ticks: " + bnch.timeMe(myPrioQ.prioQAccess).time);
             Console.WriteLine("Deletion ticks: " + bnch.timeMe(myPrioQ.prioQRemove));
             var prioQSearchResult = bnch.timeMe(myPrioQ.prioQSearch, names[rnd.Next(names.Length)]);
@@ -117,10 +119,10 @@
             Console.WriteLine("Traversal ticks: " + prioQTraversalResult.time + " Operations: " + prioQTraversalResult.value);
 
             Console.WriteLine("\nHashSet\n");
-            Console.WriteLine("Insertion ticks: " + bnch.timeMe(myHash.hashInsert, rnd.Next(N - 1)));
-            Console.WriteLine("Access ticks: " + bnch.timeMe(myHash.hashAccess, rnd.Next(N - 1)).time);
-            Console.WriteLine("Deletion ticks: " + bnch.timeMe(myHash.hashRemove, rnd.Next(N - 1)));
-            var hashSearchResult = bnch.timeMe(myHash.hashSearch, rnd.Next(N - 1));
+            Console.WriteLine("Insertion ticks: " + bnch.timeMe(myHash.hashInsert, rnd.Next(N)));
+            Console.WriteLine("Access ticks: " + bnch.timeMe(myHash.hashAccess, rnd.Next(N)).time);
+            Console.WriteLine("Deletion ticks: " + bnch.timeMe(myHash.hashRemove, rnd.Next(N)));
+            var hashSearchResult = bnch.timeMe(myHash.hashSearch, rnd.Next(N));
             Console.WriteLine("Search ticks: " + hashSearchResult.time + " Result: " + hashSearchResult.value);
             var hashTraversalResult = bnch.timeMe(myHash.hashTraversal);
             Console.WriteLine("Traversal ticks: " + hashTraversalResult.time + " Operations: " + hashTraversalResult.value);
@@ -196,7 +198,7 @@
         {
             Random rnd = new Random();
             int i = 0;
-            while(arr.arraySize() < n)
+            for(int x = 0; x < n; x++)
             {
                 arr.arrayInsert(rnd.Next(), i);
                     i++;

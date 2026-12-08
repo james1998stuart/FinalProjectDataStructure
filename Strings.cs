@@ -15,7 +15,7 @@ namespace FinalProjectDataStructure
 
         public void strRemove(int x)
         {
-           str = str.Remove(x);
+           str = str.Remove(x,1);
         }
 
         public bool strSearch(char c)
