@@ -1,13 +1,14 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Text;
 
 namespace FinalProjectDataStructure
 {
-    public class Lists<T>(int size)
+    public class Lists<T>()
     {
-        List<T> items = new List<T>(size);
+        List<T> items = new List<T>();
         public void listInsert(T value)
         {
             items.Add(value);
@@ -23,18 +24,19 @@ namespace FinalProjectDataStructure
            return items.BinarySearch(value);
         }
 
-        public T listAcces(int x)
+        public T listAccess(int x)
         {
             return items[x];
         }
 
-        public void listTraversal()
+        public int listTraversal()
         {
             int x = 0;
             foreach(var y in items)
             {
                 x++;
             }
+            return x;
         }
 
         public void listSort()

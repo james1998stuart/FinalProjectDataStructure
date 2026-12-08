@@ -7,7 +7,7 @@ namespace FinalProjectDataStructure
 {
     public class Queues<T>
     {
-        Queue<T> q;
+        Queue<T> q = new Queue<T>();
         
         public void qInsert(T value)
         {
@@ -29,13 +29,14 @@ namespace FinalProjectDataStructure
             return q.Peek();
         }
 
-        public void qTraversal()
+        public int qTraversal()
         {
             int y = 0;
             foreach(var x in q)
             {
                 y++;
             }
+            return y;
         }
 
         public int qSize()

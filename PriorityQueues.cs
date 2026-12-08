@@ -20,17 +20,19 @@ namespace FinalProjectDataStructure
         }
 
 
-        public bool prioQSearch(TElement x)
+        public (bool, int) prioQSearch(TElement x)
         {
-            foreach(var item in prioQ.UnorderedItems)
+            int z = 0;
+            foreach (var item in prioQ.UnorderedItems)
             {
+                z++;
                 if (item.Equals(x))
                 {
-                    return true;
+                    return (true, z);
                 }
             }
 
-            return false;
+            return (false, z);
         }
 
         public TElement prioQAccess()
@@ -38,12 +40,14 @@ namespace FinalProjectDataStructure
             return prioQ.Dequeue();
         }
 
-        public void prioQTraversal()
+        public int prioQTraversal()
         {
-             foreach(var item in prioQ.UnorderedItems)
+            int x = 0;
+            foreach (var item in prioQ.UnorderedItems)
             {
-                Console.WriteLine(item);    
+                x++;    
             }
+            return x;
         }
 
  

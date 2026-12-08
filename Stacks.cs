@@ -11,7 +11,6 @@ namespace FinalProjectDataStructure
         Stack<T> throwAwayStack = new Stack<T>();
         public void stackInsert(T value)
         {
-            Console.WriteLine(value);
             stacker.Push(value);
         }
 
@@ -35,13 +34,15 @@ namespace FinalProjectDataStructure
             Stack<T> passStack = new Stack<T>(stacker);
             throwAwayStack = new Stack<T>(passStack);
         }
-        public void stackTraversal()
+        public int stackTraversal()
         {
-            for (int i = 0; i < stacker.Count; i++)
+            int x = 0;
+            while(x < stacker.Count)
             {
                 throwAwayStack.Pop();
+                x++;    
             }
-            
+            return x;
         }
 
         public int stackSize()

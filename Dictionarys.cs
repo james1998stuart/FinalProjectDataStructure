@@ -10,7 +10,14 @@ namespace FinalProjectDataStructure
 
         public void dicInsert(TKey key, TValue value)//xd
         {
-            myDic.Add(key,value);
+            try
+            {
+                myDic.Add(key, value);
+            }
+            catch (ArgumentException)
+            {
+                Console.WriteLine("An element with Key = \"{0}\" already exists.", key);
+            }
         }
 
         public void dicRemove(TKey key)//Lol!!!11!!

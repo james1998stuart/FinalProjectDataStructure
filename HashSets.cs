@@ -18,9 +18,9 @@ namespace FinalProjectDataStructure
             hashSet.Remove(x);
         }
 
-        public bool hashSearch(TElement x, out TElement result)
+        public bool hashSearch(TElement x)
         {
-            return hashSet.TryGetValue(x, out result);
+            return hashSet.TryGetValue(x, out TElement result);
         }
 
         public TElement hashAccess(TElement x)
@@ -32,13 +32,16 @@ namespace FinalProjectDataStructure
             return default(TElement);
         }
 
-        public void hashTraversal()
+        public int hashTraversal()
         {
+            int z = 0;
             TElement y;
             foreach(TElement x in hashSet)
             {
                 y = x;
+                z++;
             }
+            return z;
         }
 
         public int hashCount()

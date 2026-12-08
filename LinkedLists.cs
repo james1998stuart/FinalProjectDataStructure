@@ -18,23 +18,26 @@ namespace FinalProjectDataStructure
             linkedList.Remove(value);
         }
 
-        public void linkedListSearch(T value)
+        public bool linkedListSearch(T value)
         {
-            linkedList.Find(value);
+
+            return linkedList.Find(value) != null;
         }
 
-        public void linkedListAccess(int x)
+        public T linkedListAccess()
         {
-            var node = linkedList.First;           
+            T value = linkedList.First.Value;
+            return value;
         }
 
-        public void linkedListTraversal()
+        public int linkedListTraversal()
         {
             int x = 0;
             foreach (var y in linkedList)
             {
                 x++;
             }
+            return x;
         }
 
         public void linkedListSort()

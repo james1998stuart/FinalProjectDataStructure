@@ -4,7 +4,7 @@ using System.Text;
 
 namespace FinalProjectDataStructure
 {
-    public class Array<T>(int size)
+    public class Arrays<T>(int size)
     {
         T[] array = new T[size];
 
@@ -28,13 +28,14 @@ namespace FinalProjectDataStructure
             return array[index];
         }
 
-        public void arrayTraversal()
+        public int arrayTraversal()
         {
             int y = 0;
             foreach (var x in array)
             {
                 y++;
             }
+            return y;
         }
 
         public void arraySort()
