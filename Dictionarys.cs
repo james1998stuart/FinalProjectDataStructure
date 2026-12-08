@@ -48,7 +48,7 @@ namespace FinalProjectDataStructure
 
         public void dicSort()
         {
-            myDic.OrderBy(x => x.Key);
+            myDic =  myDic.OrderBy(x => x.Key).ToDictionary(x => x.Key, x => x.Value);
         }
 
      

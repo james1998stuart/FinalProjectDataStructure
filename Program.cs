@@ -105,6 +105,7 @@
             Console.WriteLine("Search ticks: " + dicSearchResult.time + " Result: " + dicSearchResult.value);
             var dicTraversalResult = bnch.timeMe(myDic.dicTraveral);
             Console.WriteLine("Traversal ticks: " + dicTraversalResult.time + " Operations: " + dicTraversalResult.value);
+            Console.WriteLine("Sort ticks: " + bnch.timeMe(myDic.dicSort));
 
             Console.WriteLine("\nPriority Queue\n");
             Console.WriteLine("Insertion ticks: " + bnch.timeMe(myPrioQ.prioQInsert, names[rnd.Next(names.Length)], rnd.Next(1, 4)));

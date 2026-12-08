@@ -37,7 +37,7 @@ namespace FinalProjectDataStructure
 
         public TElement prioQAccess()
         {
-            return prioQ.Dequeue();
+            return prioQ.Peek();
         }
 
         public int prioQTraversal()
