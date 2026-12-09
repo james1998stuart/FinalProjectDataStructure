@@ -4,6 +4,10 @@ using System.Text;
 
 namespace FinalProjectDataStructure
 {
+    /// <summary>
+    /// Hashsets class is a generic class that provides a collection of unique elements, allowing for efficient insertion, removal, and searching of elements. It utilizes the built-in HashSet<T> from the System.Collections.Generic namespace to manage the elements. The class includes methods for inserting, removing, searching, accessing, traversing, and counting the elements in the hash set. It is designed to handle various data types, making it versatile for different use cases.
+    /// </summary>
+    /// <typeparam name="TElement"></typeparam>
     public class HashSets<TElement>
     {
         HashSet<TElement> hashSet = new HashSet<TElement>();

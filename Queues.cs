@@ -5,6 +5,10 @@ using System.Text;
 
 namespace FinalProjectDataStructure
 {
+    /// <summary>
+    /// Queues class is a generic class that provides a collection of elements organized in a first-in, first-out (FIFO) manner. It utilizes the built-in Queue<T> from the System.Collections.Generic namespace to manage the elements. The class includes methods for inserting, deleting, searching, accessing, traversing, and counting the elements in the queue. It is designed to handle various data types, making it versatile for different use cases.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
     public class Queues<T>
     {
         Queue<T> q = new Queue<T>();

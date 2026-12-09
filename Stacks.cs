@@ -5,6 +5,10 @@ using System.Linq;
 
 namespace FinalProjectDataStructure
 {
+    /// <summary>
+    /// stacks class is a generic class that provides a collection of elements stored in a stack data structure. It allows for efficient storage and retrieval of data based on the Last-In-First-Out (LIFO) principle. The class includes methods for inserting, removing, searching, accessing, copying, traversing, and counting the elements in the stack. It is designed to handle various data types, making it versatile for different use cases.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
     public class Stacks <T>
     {
         Stack<T> stacker = new Stack<T>();

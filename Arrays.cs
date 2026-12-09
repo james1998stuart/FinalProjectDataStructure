@@ -4,6 +4,11 @@ using System.Text;
 
 namespace FinalProjectDataStructure
 {
+    /// <summary>
+    /// arrays class is a generic class that provides a collection of elements stored in a fixed-size array. It allows for efficient storage and retrieval of data based on index positions. The class includes methods for inserting, deleting, searching, accessing, traversing, and sorting the array elements. It is designed to handle various data types, making it versatile for different use cases.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <param name="size"></param>
     public class Arrays<T>(int size)
     {
         T[] array = new T[size];

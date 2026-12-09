@@ -4,6 +4,11 @@ using System.Text;
 
 namespace FinalProjectDataStructure
 {
+    /// <summary>
+    /// priorityQueues class is a generic class that provides a collection of elements stored in a priority queue. It allows for efficient storage and retrieval of data based on priority levels. The class includes methods for inserting, removing, searching, accessing, traversing, and counting the elements in the priority queue. It is designed to handle various data types, making it versatile for different use cases.
+    /// </summary>
+    /// <typeparam name="TElement"></typeparam>
+    /// <typeparam name="TPriority"></typeparam>
     public class PriorityQueues<TElement, TPriority>
     {
 

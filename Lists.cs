@@ -6,6 +6,10 @@ using System.Text;
 
 namespace FinalProjectDataStructure
 {
+    /// <summary>
+    /// lists class is a generic class that provides a collection of elements stored in a dynamic list. It allows for efficient storage and retrieval of data, as well as various operations such as inserting, removing, searching, accessing, traversing, and sorting the list elements. The class is designed to handle various data types, making it versatile for different use cases.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
     public class Lists<T>()
     {
         List<T> items = new List<T>();

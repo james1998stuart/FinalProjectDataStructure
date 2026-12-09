@@ -4,6 +4,10 @@ using System.Text;
 
 namespace FinalProjectDataStructure
 {
+    /// <summary>
+    /// linkedlists class is a generic class that provides a collection of elements organized in a linear sequence, allowing for efficient insertion, removal, and traversal of elements. It utilizes the built-in LinkedList<T> from the System.Collections.Generic namespace to manage the elements. The class includes methods for inserting, removing, searching, accessing, traversing, and sorting the linked list entries. It is designed to handle various data types, making it versatile for different use cases.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
     public class LinkedLists<T>
     {
         LinkedList<T> linkedList = new LinkedList<T>();
