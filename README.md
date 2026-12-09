@@ -17,5 +17,7 @@ Although List and Arrays have a theoretical time complexity of O(n), the array c
 
 Conclusion
 
+
+
 Arrays are useful for direct access and traversal while stacks and queues are useful when elements need to be inserted and removed. Dictionaries and Hashsets are great for searching. Even though my results contain some limitations, such as not being able to use external libraries to properly use values, apparently the JIT operator will skip certain commands if they don’t do anything for the code. Like for instance when I tell the operator to increase a counter for each value in a sequence, and repeatedly assign the current element to a variable. It might not actually assign the value, because it knows it’s going to just do it 1 million more times before anything actually receives the variable being changed. 
 This was a very fun project. I love programming. Thank you for an awesome semester. 
